@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf7f2;      /* warm off-white page */
+  --color-card: #ffffff;
+  --color-line: #e7e0d4;       /* thin borders */
+  --color-ink: #1b2a4a;        /* navy text */
+  --color-ink-soft: #4a5875;   /* secondary text, 7:1 on paper */
+  --color-sales: #0d9488;      /* teal marks for sales */
+  --color-sales-ink: #0f766e;  /* teal when used as text */
+  --color-alert: #d97706;      /* amber marks for high returns */
+  --color-alert-ink: #92400e;  /* amber when used as text */
+  --color-alert-wash: #fef3c7;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

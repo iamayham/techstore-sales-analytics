@@ -9,12 +9,34 @@ import { AlertIcon, SortIcon } from "./icons";
 type SortKey = "name" | "net_sales_cents" | "units_sold" | "returned_units" | "unit_return_rate";
 type Direction = "ascending" | "descending";
 
-const COLUMNS: { key: SortKey; label: string; numeric: boolean }[] = [
+type Column = { key: SortKey; label: string; numeric: boolean };
+
+const COLUMNS: Column[] = [
   { key: "name", label: "Category", numeric: false },
   { key: "net_sales_cents", label: "Net sales", numeric: true },
   { key: "units_sold", label: "Units sold", numeric: true },
   { key: "returned_units", label: "Returned units", numeric: true },
   { key: "unit_return_rate", label: "Return rate", numeric: true },
+];
+
+const RATE_COLUMN = COLUMNS[COLUMNS.length - 1];
+
+/*
+ * Phones (< sm) show Return rate right after Category, so the rate and its High / Low volume
+ * label fit on screen without scrolling; Net sales and the unit counts follow and scroll.
+ * From sm up the original order is used. Each rate column is rendered twice and the copy that
+ * doesn't apply is display:none, which also removes it from the accessibility tree and tab order.
+ */
+const MOBILE_ONLY = "sm:hidden";
+const DESKTOP_ONLY = "hidden sm:table-cell";
+
+type Placement = { column: Column; visibility: string };
+
+const HEADER_CELLS: Placement[] = [
+  { column: COLUMNS[0], visibility: "" },
+  { column: RATE_COLUMN, visibility: MOBILE_ONLY },
+  ...COLUMNS.slice(1, -1).map((column) => ({ column, visibility: "" })),
+  { column: RATE_COLUMN, visibility: DESKTOP_ONLY },
 ];
 
 /** Sorting only reorders rows that SQL already computed; no metric is calculated here. */
@@ -89,14 +111,14 @@ export function CategoryTable({
           </caption>
           <thead>
             <tr className="border-y border-line bg-paper/60 text-ink-soft">
-              {COLUMNS.map((col) => {
+              {HEADER_CELLS.map(({ column: col, visibility }) => {
                 const active = sort.key === col.key;
                 return (
                   <th
-                    key={col.key}
+                    key={`${col.key}-${visibility}`}
                     scope="col"
                     aria-sort={active ? sort.dir : "none"}
-                    className={`px-3 py-2 font-medium first:pl-4 last:pr-4 sm:first:pl-5 sm:last:pr-5 ${col.numeric ? "text-right" : "text-left"} ${col.key === "name" ? "sticky left-0 z-10 bg-[#fcfaf6]" : ""}`}
+                    className={`px-3 py-2 font-medium first:pl-4 last:pr-4 sm:first:pl-5 sm:last:pr-5 ${col.numeric ? "text-right" : "text-left"} ${col.key === "name" ? "sticky left-0 z-10 bg-[#fcfaf6]" : ""} ${col.key === "returned_units" ? "max-sm:pr-4" : ""} ${visibility}`}
                   >
                     <button
                       type="button"
@@ -120,10 +142,13 @@ export function CategoryTable({
                 >
                   {row.name}
                 </th>
+                <td className={`px-3 py-3 text-right ${MOBILE_ONLY}`}>
+                  <RateCell row={row} />
+                </td>
                 <td className="num px-3 py-3 text-right">{fmt.money(row.net_sales_cents)}</td>
                 <td className="num px-3 py-3 text-right">{fmt.int(row.units_sold)}</td>
-                <td className="num px-3 py-3 text-right">{fmt.int(row.returned_units)}</td>
-                <td className="px-3 py-3 pr-4 text-right sm:pr-5">
+                <td className="num px-3 py-3 text-right max-sm:pr-4">{fmt.int(row.returned_units)}</td>
+                <td className={`px-3 py-3 pr-4 text-right sm:pr-5 ${DESKTOP_ONLY}`}>
                   <RateCell row={row} />
                 </td>
               </tr>

@@ -15,6 +15,12 @@ e-commerce app. TechStore's Prisma schema (categories, products, orders, order i
 starting point. This project does not import or change TechStore. It adds what TechStore doesn't
 model: line discounts and partial returns.
 
+## Dashboard preview
+
+![TechStore Sales Analytics dashboard with date filters, three key metrics in SAR, and a highlighted return-rate finding](https://ayhamdev.com/Assets/images/techstore-sales-analytics-simple.webp)
+
+The dashboard in the screenshot runs on synthetic data. It is not hosted as a live demo; use the local setup below to try the filters and detailed breakdown.
+
 ## Stack
 
 - Next.js 16 (App Router, server components) + TypeScript
@@ -25,10 +31,10 @@ model: line discounts and partial returns.
 
 ## Run it
 
-Requires Node.js 20 or newer.
+Use Node.js 22 LTS. The demo runs locally with SQLite and does not need any credentials or a hosted database.
 
 ```bash
-npm install
+npm ci
 npm run db:seed      # builds data/techstore-demo.db from scratch (same data every run)
 npm run dev          # http://localhost:3000
 ```

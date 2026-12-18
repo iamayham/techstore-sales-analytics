@@ -4,66 +4,46 @@ import type { FilterOptions, Filters } from "@/lib/filters";
 import { fmt } from "@/lib/format";
 
 export function FiltersForm({ options, filters }: { options: FilterOptions; filters: Filters }) {
-  const selectClass =
-    "mt-1 block w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink shadow-none focus-visible:border-ink";
+  const selectClass = "mt-1 block min-h-10 w-full rounded border border-line bg-card px-2.5 text-sm text-ink";
+  const count = filters.categories.length;
+  const categoryLabel = count === options.categories.length ? "All categories" : count === 0 ? "No categories" : count === 1 ? "1 category" : `${count} categories`;
+
   return (
-    <Form action="/" scroll={false} className="rounded-md border border-line bg-card p-4 sm:p-5" aria-label="Dashboard filters">
+    <Form action="/" scroll={false} className="rounded-md border border-line bg-card px-3 py-3 sm:px-4" aria-label="Dashboard filters">
       <input type="hidden" name="applied" value="1" />
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-6">
-        <fieldset className="grid grid-cols-2 gap-3 lg:w-80 lg:shrink-0">
-          <legend className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-soft">Order date</legend>
-          <label className="text-sm font-medium">
-            From
-            <select name="from" defaultValue={filters.startMonth} className={selectClass}>
-              {options.months.map((m) => (
-                <option key={m} value={m}>{fmt.month(m)}</option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm font-medium">
-            To
-            <select name="to" defaultValue={filters.endMonth} className={selectClass}>
-              {options.months.map((m) => (
-                <option key={m} value={m}>{fmt.month(m)}</option>
-              ))}
-            </select>
-          </label>
+      <div className="grid gap-3 sm:grid-cols-[minmax(16rem,22rem)_auto_1fr] sm:items-end">
+        <fieldset className="grid min-w-0 grid-cols-2 gap-2">
+          <legend className="sr-only">Order date</legend>
+          {(["from", "to"] as const).map((name) => (
+            <label key={name} className="text-xs font-semibold">
+              {name === "from" ? "From" : "To"}
+              <select name={name} defaultValue={name === "from" ? filters.startMonth : filters.endMonth} className={selectClass}>
+                {options.months.map((m) => <option key={m} value={m}>{fmt.month(m)}</option>)}
+              </select>
+            </label>
+          ))}
         </fieldset>
 
-        <fieldset className="min-w-0 flex-1">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">Categories</legend>
-          <div className="flex flex-wrap gap-2">
-            {options.categories.map((c) => (
-              <label key={c.slug} className="relative">
-                <input
-                  type="checkbox"
-                  name="category"
-                  value={c.slug}
-                  defaultChecked={filters.categories.includes(c.slug)}
-                  className="peer sr-only"
-                />
-                <span className="inline-flex min-h-9 cursor-pointer select-none items-center gap-1.5 rounded border border-line bg-paper px-3 text-sm text-ink-soft transition-colors peer-checked:border-sales/40 peer-checked:bg-sales/10 peer-checked:text-sales-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+        <div className="flex flex-wrap items-center gap-2 sm:contents">
+          <details className="relative mr-auto sm:mr-0">
+            <summary className="flex h-10 cursor-pointer items-center rounded border border-line px-3 text-sm font-medium hover:bg-paper">
+              <span>{categoryLabel}</span><span className="ml-2 text-xs text-ink-soft" aria-hidden="true">▾</span>
+            </summary>
+            <fieldset className="absolute left-0 z-20 mt-1 grid w-48 gap-0.5 rounded border border-line bg-card p-2 shadow-sm">
+              <legend className="sr-only">Choose product categories</legend>
+              {options.categories.map((c) => (
+                <label key={c.slug} className="flex min-h-9 cursor-pointer items-center gap-2 rounded px-2 text-sm hover:bg-paper">
+                  <input type="checkbox" name="category" value={c.slug} defaultChecked={filters.categories.includes(c.slug)} className="size-4 accent-sales-ink" />
                   {c.name}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+                </label>
+              ))}
+            </fieldset>
+          </details>
 
-        <div className="flex gap-2 lg:shrink-0">
-          <button
-            type="submit"
-            className="min-h-10 flex-1 rounded-lg bg-ink px-5 text-sm font-semibold text-white hover:bg-ink/90 lg:flex-none"
-          >
-            Apply filters
-          </button>
-          <Link
-            href="/"
-            scroll={false}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-line px-4 text-sm font-medium text-ink hover:bg-paper"
-          >
-            Reset
-          </Link>
+          <div className="flex items-center gap-2 sm:justify-end">
+            <button type="submit" className="min-h-10 rounded bg-ink px-3.5 text-sm font-semibold text-white hover:bg-ink/90">Apply</button>
+            <Link href="/" scroll={false} className="inline-flex min-h-10 items-center px-1.5 text-sm font-medium text-sales-ink underline-offset-4 hover:underline">Reset</Link>
+          </div>
         </div>
       </div>
     </Form>

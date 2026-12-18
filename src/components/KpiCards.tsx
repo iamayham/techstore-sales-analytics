@@ -15,24 +15,19 @@ export function KpiCards({ kpis }: { kpis: Kpis }) {
   return (
     <section aria-labelledby="kpi-heading">
       <h2 id="kpi-heading" className="sr-only">Key metrics</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 [&>div:first-child]:col-span-2 sm:grid-cols-3 sm:gap-4 sm:[&>div:first-child]:col-span-1">
         <Card
           label="Net sales"
           value={fmt.money(kpis.net_sales_cents)}
-          detail={`After ${fmt.money(kpis.discount_cents)} discounts and ${fmt.money(kpis.refund_cents)} refunds`}
+          detail="After discounts and refunds"
         />
         <Card
-          label="Completed orders"
+          label="Orders delivered"
           value={fmt.int(kpis.completed_orders)}
-          detail="Delivered; cancelled and in-progress excluded"
+          detail="Excludes cancelled and open orders"
         />
         <Card
-          label="Average order value"
-          value={fmt.moneyExact(kpis.avg_order_value_cents)}
-          detail="Net sales ÷ completed orders"
-        />
-        <Card
-          label="Unit return rate"
+          label="Units returned"
           value={fmt.percent(kpis.unit_return_rate)}
           detail={`${fmt.int(kpis.returned_units)} of ${fmt.int(kpis.units_sold)} units returned`}
         />

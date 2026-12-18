@@ -87,6 +87,8 @@ give identical data.
 
 ## Metric definitions
 
+The dashboard and CLI display Saudi riyals at a fixed rate of SAR 3.75 per USD. SQLite retains the original seeded USD cents, so return rates, order counts, and category rankings are unchanged. Dollar amounts in the findings below refer to the original dataset.
+
 All metrics use the same **cohort**: order lines on **delivered** orders placed in the selected
 months, in the selected categories.
 

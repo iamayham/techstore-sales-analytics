@@ -22,7 +22,8 @@ export function MonthlySales({ rows, cutoffNote }: { rows: MonthlyRow[]; cutoffN
           before the {cutoffNote.asOf} cutoff, so its return rate isn&apos;t directly comparable with earlier months.
         </p>
       )}
-      <table className="sr-only">
+      <div className="sr-only">
+      <table>
         <caption>Monthly net sales, completed orders and unit return rate</caption>
         <thead>
           <tr><th scope="col">Month</th><th scope="col">Net sales</th><th scope="col">Completed orders</th><th scope="col">Unit return rate</th></tr>
@@ -38,6 +39,7 @@ export function MonthlySales({ rows, cutoffNote }: { rows: MonthlyRow[]; cutoffN
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

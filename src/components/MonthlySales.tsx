@@ -5,12 +5,12 @@ import { SalesChart } from "./SalesChart";
 /** `cutoffNote` is set when the range ends at the dataset's last month: { month: 'YYYY-MM', asOf: 'Dec 5' }. */
 export function MonthlySales({ rows, cutoffNote }: { rows: MonthlyRow[]; cutoffNote: { month: string; asOf: string } | null }) {
   return (
-    <section aria-labelledby="monthly-heading" className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+    <section aria-labelledby="monthly-heading" className="rounded-md border border-line bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="monthly-heading" className="text-base font-semibold">Monthly net sales</h2>
         <p className="flex items-center gap-1.5 text-xs text-ink-soft">
           <span className="inline-block h-2.5 w-2.5 rounded-sm bg-sales" aria-hidden="true" />
-          Net sales by order month
+          Net sales by order month · SAR
         </p>
       </div>
       <div className="mt-4">

@@ -3,9 +3,9 @@ import { fmt } from "@/lib/format";
 
 function Card({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+    <div className="min-w-0 rounded-md border border-line bg-card p-4 sm:p-5">
       <dt className="text-sm font-medium text-ink-soft">{label}</dt>
-      <dd className="num mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{value}</dd>
+      <dd className="num mt-2 text-[clamp(1rem,4.4vw,1.5rem)] font-semibold tracking-tight sm:text-2xl">{value}</dd>
       <dd className="num mt-1 text-xs leading-5 text-ink-soft">{detail}</dd>
     </div>
   );

@@ -30,17 +30,17 @@ function ReturnSpotlight({ row, insight }: { row: CategoryRow; insight: Extract<
   return (
     <section aria-labelledby="return-spotlight" className="grid rounded-md border border-line bg-card md:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0 p-4 sm:p-5">
-        <p className="text-xs font-semibold text-alert-ink">Return exception</p>
+        <p className="text-xs font-semibold text-alert-ink">Worth a look</p>
         <h2 id="return-spotlight" className="mt-1 text-xl font-semibold tracking-tight">{row.name} returns stand out</h2>
         <p className="num mt-2 text-sm leading-6 text-ink-soft">
           {row.category_count > 1 && <><strong className="font-semibold text-ink">#{row.sales_rank} by net sales</strong>. </>}
           {fmt.int(row.returned_units)} of {fmt.int(row.units_sold)} units were returned.
         </p>
-        <p className="mt-2 text-xs leading-5 text-ink-soft">{insight.nextStep}</p>
+        <details className="mt-2 text-xs leading-5 text-ink-soft"><summary className="w-fit cursor-pointer font-medium text-sales-ink">What to check</summary><p className="mt-1">{insight.nextStep}</p></details>
       </div>
       <div className="min-w-0 border-t border-line p-4 sm:p-5 md:border-t-0 md:border-l">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold">Unit return rate</h3>
+          <h3 className="text-sm font-semibold">Share of units returned</h3>
           <span className="num text-xs font-semibold text-alert-ink">{fmt.ratio(row.rate_vs_baseline)} store average</span>
         </div>
         <dl className="mt-3 space-y-2.5">
@@ -94,29 +94,26 @@ export default async function DashboardPage({ searchParams }: PageProps) {
           <p className="num text-xs text-ink-soft">Demo data · SAR{meta.as_of && ` · as of ${shortDate(meta.as_of)}`}</p>
         </div>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">Sales &amp; returns</h1>
-        <p className="mt-1.5 text-sm leading-6 text-ink-soft">Track net sales, order volume and product returns.</p>
+        <p className="mt-1.5 text-sm leading-6 text-ink-soft">See what sold and which categories had more returns than usual.</p>
       </header>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-ink-soft" aria-live="polite">
-          <span className="font-semibold text-ink">{range}</span>
-          {" · "}
-          {filters.categories.length === options.categories.length
-            ? "All categories"
-            : `${filters.categories.length} of ${options.categories.length} categories`}
-        </p>
-        <a href="#filters" className="text-sm font-semibold text-sales-ink underline underline-offset-4">Change filters</a>
-      </div>
-
-      {!emptyReason && <div className="mt-3"><KpiCards kpis={data.kpis} /></div>}
-
-      {!emptyReason && focus && insight.kind === "high-return" && (
-        <div className="mt-4"><ReturnSpotlight row={focus} insight={insight} /></div>
-      )}
 
       <div id="filters" className="mt-4 scroll-mt-4">
         <FiltersForm key={JSON.stringify(filters)} options={options} filters={filters} />
       </div>
+
+      <p className="mt-4 text-sm text-ink-soft" aria-live="polite">
+        <span className="font-semibold text-ink">{range}</span>
+        {" · "}
+        {filters.categories.length === options.categories.length
+          ? "All categories"
+          : `${filters.categories.length} of ${options.categories.length} categories`}
+      </p>
+
+      {!emptyReason && <div className="mt-2"><KpiCards kpis={data.kpis} /></div>}
+
+      {!emptyReason && focus && insight.kind === "high-return" && (
+        <div className="mt-4"><ReturnSpotlight row={focus} insight={insight} /></div>
+      )}
 
       {emptyReason ? (
         <div className="mt-4"><EmptyState reason={emptyReason} /></div>
@@ -135,10 +132,26 @@ export default async function DashboardPage({ searchParams }: PageProps) {
             </div>
             {insight.kind === "none-flagged" && <InsightPanel insight={insight} />}
           </div>
-          {insight.kind === "high-return" && insight.note && (
-            <p className="text-sm leading-6 text-ink-soft">{insight.note}</p>
-          )}
-          <CategoryTable rows={data.categories} rule={data.rule} baselineRate={data.baselineRate} />
+          <details className="rounded-md border border-line bg-card">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold hover:text-sales-ink">
+              View detailed breakdown
+            </summary>
+            <div className="space-y-3 border-t border-line p-4">
+              <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
+                {[
+                  ["Average order value", fmt.moneyExact(data.kpis.avg_order_value_cents)],
+                  ["Discounts", fmt.money(data.kpis.discount_cents)],
+                  ["Refunds", fmt.money(data.kpis.refund_cents)],
+                ].map(([label, value]) => (
+                  <div key={label}><dt className="text-ink-soft">{label}</dt><dd className="num font-semibold">{value}</dd></div>
+                ))}
+              </dl>
+              {insight.kind === "high-return" && insight.note && (
+                <p className="text-xs leading-5 text-ink-soft">{insight.note}</p>
+              )}
+              <CategoryTable rows={data.categories} rule={data.rule} baselineRate={data.baselineRate} />
+            </div>
+          </details>
         </div>
       )}
 

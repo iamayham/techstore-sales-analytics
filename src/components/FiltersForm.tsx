@@ -7,7 +7,7 @@ export function FiltersForm({ options, filters }: { options: FilterOptions; filt
   const selectClass =
     "mt-1 block w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink shadow-none focus-visible:border-ink";
   return (
-    <Form action="/" scroll={false} className="rounded-2xl border border-line bg-card p-4 sm:p-5" aria-label="Dashboard filters">
+    <Form action="/" scroll={false} className="rounded-md border border-line bg-card p-4 sm:p-5" aria-label="Dashboard filters">
       <input type="hidden" name="applied" value="1" />
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-6">
         <fieldset className="grid grid-cols-2 gap-3 lg:w-80 lg:shrink-0">
@@ -42,7 +42,7 @@ export function FiltersForm({ options, filters }: { options: FilterOptions; filt
                   defaultChecked={filters.categories.includes(c.slug)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex min-h-9 cursor-pointer select-none items-center gap-1.5 rounded-full border border-line bg-paper px-3 text-sm text-ink-soft transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+                <span className="inline-flex min-h-9 cursor-pointer select-none items-center gap-1.5 rounded border border-line bg-paper px-3 text-sm text-ink-soft transition-colors peer-checked:border-sales/40 peer-checked:bg-sales/10 peer-checked:text-sales-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
                   {c.name}
                 </span>
               </label>
